@@ -1,0 +1,333 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mi Universo Eres Tú ❤️</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap');
+
+* {
+ margin: 0;
+ padding: 0;
+ box-sizing: border-box;
+}
+
+body {
+ background: #080719;
+ color: white;
+ font-family: 'Poppins', sans-serif;
+ overflow-x: hidden;
+ min-height: 100vh;
+}
+
+canvas {
+ position: fixed;
+ inset: 0;
+ z-index: 0;
+ pointer-events: none;
+}
+
+.background {
+ position: fixed;
+ inset: 0;
+ background:
+ radial-gradient(circle at 20% 20%, #59265f70, transparent 40%),
+ radial-gradient(circle at 80% 70%, #a32b6570, transparent 40%),
+ linear-gradient(135deg,#080719,#1d1035,#09091e);
+ z-index: -1;
+}
+
+.container {
+ position: relative;
+ z-index: 2;
+ width: 90%;
+ max-width: 650px;
+ margin: auto;
+ padding: 65px 0;
+ text-align: center;
+}
+
+.tag {
+ color: #ffacd9;
+ letter-spacing: 5px;
+ font-size: 11px;
+ text-transform: uppercase;
+}
+
+h1 {
+ font-family: 'Great Vibes', cursive;
+ font-size: clamp(48px, 11vw, 78px);
+ color: #ffc5e4;
+ margin: 25px 0 10px;
+ text-shadow: 0 0 20px #ff5db5;
+}
+
+.subtitle {
+ color: #e5c9e5;
+ font-weight: 300;
+ letter-spacing: 2px;
+}
+
+.heart {
+ font-size: 85px;
+ margin: 40px 0;
+ animation: heartbeat 1.5s infinite;
+ filter: drop-shadow(0 0 20px #ff398c);
+}
+
+@keyframes heartbeat {
+ 0%,100% {transform: scale(1);}
+ 15% {transform: scale(1.18);}
+ 30% {transform: scale(1);}
+ 45% {transform: scale(1.12);}
+}
+
+.glass {
+ background: rgba(255,255,255,.07);
+ border: 1px solid rgba(255,190,225,.3);
+ border-radius: 25px;
+ padding: 30px 24px;
+ backdrop-filter: blur(15px);
+ box-shadow: 0 0 40px #d43d8030;
+ margin: 25px 0;
+}
+
+.glass h2 {
+ color: #ffc1df;
+ font-family: 'Great Vibes', cursive;
+ font-size: 40px;
+ margin-bottom: 18px;
+}
+
+.glass p {
+ color: #f5e8f3;
+ line-height: 2;
+ font-size: 15px;
+}
+
+.divider {
+ color: #ff9bce;
+ margin: 25px;
+ letter-spacing: 8px;
+}
+
+button {
+ border: 1px solid #ffacd9;
+ background: linear-gradient(120deg,#ff4f9a,#9c49dc);
+ color: white;
+ padding: 15px 30px;
+ border-radius: 50px;
+ font-size: 14px;
+ letter-spacing: 1px;
+ cursor: pointer;
+ box-shadow: 0 0 25px #e64c9a80;
+ transition: .3s;
+}
+
+button:hover {
+ transform: translateY(-4px) scale(1.04);
+ box-shadow: 0 0 35px #ff73c0;
+}
+
+#letter {
+ display: none;
+ margin-top: 25px;
+ animation: appear 1s ease;
+}
+
+@keyframes appear {
+ from {opacity:0; transform:translateY(20px);}
+ to {opacity:1; transform:translateY(0);}
+}
+
+.letter-text {
+ font-family: 'Great Vibes', cursive;
+ font-size: 31px;
+ color: #ffd0e9;
+ line-height: 1.6;
+}
+
+#final {
+ display: none;
+ margin-top: 25px;
+ font-size: 22px;
+ color: #ffb5df;
+ animation: appear 1s ease;
+}
+
+.flower {
+ font-size: 30px;
+ display: inline-block;
+ animation: float 3s ease-in-out infinite;
+ margin: 10px;
+}
+
+@keyframes float {
+ 50% {transform: translateY(-12px) rotate(12deg);}
+}
+
+footer {
+ margin-top: 55px;
+ color: #d7a7d3;
+ font-size: 12px;
+ letter-spacing: 2px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="background"></div>
+<canvas id="stars"></canvas>
+
+<div class="container">
+
+<div class="tag">✦ Un pequeño universo para ti ✦</div>
+
+<h1>Mi niña hermosa</h1>
+
+<div class="subtitle">
+Si pudiera elegir una estrella, te elegiría a ti.
+</div>
+
+<div class="heart">❤️</div>
+
+<div class="glass">
+<h2>Quiero decirte algo...</h2>
+
+<p>
+Entre tantos lugares, personas y casualidades,
+la vida me permitió coincidir contigo.
+Y si hay algo que agradezco,
+es tenerte en mi historia.
+</p>
+
+<div class="divider">✧ ♡ ✧</div>
+
+<p>
+No sé qué nos tenga preparado el futuro,
+pero sí sé que quiero seguir creando
+recuerdos bonitos a tu lado.
+</p>
+</div>
+
+<div class="flower">🌷</div>
+<div class="flower">🌹</div>
+<div class="flower">🌷</div>
+
+<button onclick="openLetter()">
+💌 Abrir mi carta secreta
+</button>
+
+<div class="glass" id="letter">
+
+<h2>Para ti, mi amor</h2>
+
+<div class="letter-text">
+Eres esa persona que hace
+que hasta los días más normales
+tengan algo especial.
+
+No necesito un cielo lleno de estrellas,
+porque desde que llegaste,
+mi estrella favorita eres tú.
+
+Te elegiría en esta vida
+y en cualquier universo. ❤️
+</div>
+
+<div class="divider">♡ ♡ ♡</div>
+
+<p>
+Con muchísimo amor, para la persona
+que ocupa un lugar especial en mi corazón.
+</p>
+
+<button onclick="showFinal()">
+Hay algo más... ❤️
+</button>
+
+<div id="final">
+TE AMO INFINITAMENTE ❤️
+
+<br><br>
+
+🌌 Tú y yo, en nuestro propio universo. 🌌
+</div>
+
+</div>
+
+<footer>
+HECHO CON AMOR · PARA ALGUIEN INCREÍBLE ❤️
+</footer>
+
+</div>
+
+<script>
+// Estrellas animadas
+const canvas = document.getElementById("stars");
+const ctx = canvas.getContext("2d");
+
+let stars = [];
+
+function resize() {
+ canvas.width = window.innerWidth;
+ canvas.height = window.innerHeight;
+ stars = [];
+
+ for(let i=0;i<130;i++){
+  stars.push({
+   x: Math.random()*canvas.width,
+   y: Math.random()*canvas.height,
+   r: Math.random()*1.8,
+   a: Math.random(),
+   s: Math.random()*.015
+  });
+ }
+}
+
+function animate() {
+ ctx.clearRect(0,0,canvas.width,canvas.height);
+
+ stars.forEach(star => {
+  star.a += star.s;
+  if(star.a > 1 || star.a < .2) star.s *= -1;
+
+  ctx.beginPath();
+  ctx.arc(star.x,star.y,star.r,0,Math.PI*2);
+  ctx.fillStyle = `rgba(255,220,245,${star.a})`;
+  ctx.fill();
+ });
+
+ requestAnimationFrame(animate);
+}
+
+resize();
+animate();
+window.addEventListener("resize",resize);
+
+// Carta secreta
+function openLetter() {
+ document.getElementById("letter").style.display = "block";
+ document.getElementById("letter").scrollIntoView({
+  behavior:"smooth",
+  block:"center"
+ });
+}
+
+// Sorpresa final
+function showFinal() {
+ document.getElementById("final").style.display = "block";
+ document.getElementById("final").scrollIntoView({
+  behavior:"smooth",
+  block:"center"
+ });
+}
+</script>
+
+</body>
+</html>
